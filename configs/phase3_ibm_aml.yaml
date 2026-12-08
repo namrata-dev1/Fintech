@@ -1,0 +1,26 @@
+# FinSight AI — Phase 3 Experiment Config: IBM AML (Isolated)
+dataset_source: ibm_aml
+transaction_csv: data/samples/ibm_aml/HI-Small_Trans.csv
+artifacts_dir: artifacts/phase3
+max_rows: 100000
+chunk_size: 25000
+random_seed: 42
+calibration_method: isotonic
+shap_sample_size: 100
+bootstrap_resamples: 200
+e1_high_amount_threshold: 1500.0
+e1_velocity_threshold: 3
+
+split:
+  train_ratio: 0.60
+  val_ratio: 0.20
+  test_ratio: 0.20
+  embargo_sec: 0
+
+preprocess:
+  downcast_floats: true
+  add_missing_indicators: true
+
+graph:
+  window_sec: 604800
+  pagerank_refresh_batches: 25

@@ -1,0 +1,23 @@
+# FinSight AI — Phase 2 Configuration: IEEE-CIS Fraud Detection
+# TransactionDT is relative seconds (not a calendar timestamp).
+# Point transaction_csv/identity_csv to data/raw/ieee_cis/... for full dataset runs.
+
+dataset_source: ieee_cis
+transaction_csv: data/samples/ieee_cis/train_transaction.csv
+identity_csv: data/samples/ieee_cis/train_identity.csv
+output_dir: data/processed
+max_rows: 100000
+chunk_size: 25000
+random_seed: 42
+
+split:
+  train_ratio: 0.60
+  val_ratio: 0.20
+  test_ratio: 0.20
+  embargo_sec: 0
+
+preprocess:
+  max_numeric_features: 120
+  max_categorical_features: 30
+  downcast_floats: true
+  add_missing_indicators: true

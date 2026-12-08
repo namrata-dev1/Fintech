@@ -1,0 +1,30 @@
+# Python & Virtual Environments
+.venv/
+.tools/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local Secrets & Environment
+.env
+*.local
+
+# Datasets & Large Artifacts (keep small dev samples if tracked, ignore raw/processed large data)
+data/raw/
+data/processed/
+artifacts/
+*.parquet
+*.db
+*.sqlite
+
+# OS & Editor
+.DS_Store
+.vscode/
+.idea/
+
+# Sample datasets and generated package metadata
+data/samples/
+*.egg-info/

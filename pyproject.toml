@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "finsight-ai"
+version = "0.3.0"
+description = "FinSight AI — Financial Fraud Detection, Graph Network Discovery, Explainable AI, and RAG Investigation Platform"
+readme = "docs/PROJECT_CHARTER.md"
+requires-python = ">=3.11"
+dependencies = [
+    "networkx>=3.3,<4.0",
+    "numpy>=1.26,<3.0",
+    "pandas>=2.2,<3.0",
+    "pydantic>=2.7,<3.0",
+    "pyyaml>=6.0,<7.0",
+    "pyarrow>=16.0,<20.0",
+    "scikit-learn>=1.5,<2.0",
+    "shap>=0.46,<1.0",
+    "sqlalchemy>=2.0,<3.0",
+    "psycopg[binary]>=3.1,<4.0",
+    "xgboost>=2.1,<4.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.2,<9.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-v --tb=short"
